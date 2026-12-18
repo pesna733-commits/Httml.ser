@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Метро 2033 — Сюжет под спойлером</title>
+<style>
+  :root {
+    --bg: #0d0b09;
+    --bg2: #16130f;
+    --text: #d8cfc4;
+    --dim: #7a6f62;
+    --accent: #ff7a18;
+    --accent2: #c94a12;
+    --line: #2a241d;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background:
+      radial-gradient(ellipse at top, #1a1611 0%, var(--bg) 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    color: var(--text);
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.75;
+    min-height: 100vh;
+    padding: 40px 20px 120px;
+  }
+
+  .wrap { max-width: 760px; margin: 0 auto; }
+
+  header {
+    text-align: center;
+    margin-bottom: 50px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 30px;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 6vw, 3.4rem);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-shadow: 0 0 30px rgba(255,122,24,0.25);
+    margin-bottom: 10px;
+  }
+
+  .sub {
+    color: var(--dim);
+    font-style: italic;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+  }
+
+  .warn {
+    margin-top: 18px;
+    display: inline-block;
+    padding: 8px 18px;
+    border: 1px dashed var(--accent2);
+    border-radius: 4px;
+    color: var(--accent);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  section {
+    margin-bottom: 42px;
+    padding: 22px 26px;
+    background: linear-gradient(180deg, rgba(255,122,24,0.04), transparent);
+    border-left: 3px solid var(--accent2);
+    border-radius: 0 8px 8px 0;
+    position: relative;
+  }
+
+  h2 {
+    font-size: 1.15rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  h2::before {
+    content: "";
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent);
+  }
+
+  /* === СПОЙЛЕР-БЛЮР === */
+  .spoiler {
+    filter: blur(7px);
+    opacity: 0.55;
+    transition: filter 0.45s ease, opacity 0.45s ease;
+    user-select: none;
+    cursor: pointer;
+    cursor: pointer;
+  }
+  .spoiler:hover,
+  .spoiler.revealed {
+    filter: blur(0);
+    opacity: 1;
+  }
+  .spoiler.revealed { user-select: text; cursor: text; }
+
+  .hint {
+    position: absolute;
+    top: 22px;
+    right: 26px;
+    font-size: 0.7rem;
+    color: var(--dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: monospace;
+    pointer-events: none;
+  }
+  section.revealed .hint { opacity: 0; }
+
+  /* === ПРОГРЕСС === */
+  .progress-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(13,11,9,0.92);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--line);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: var(--dim);
+    z-index: 10;
+  }
+  .track {
+    flex: 1;
+    height: 6px;
+    background: var(--line);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    transition: width 0.4s ease;
+    box-shadow: 0 0 10px var(--accent);
+  }
+  .progress-bar button {
+    background: transparent;
+    border: 1px solid var(--accent2);
+    color: var(--accent);
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .progress-bar button:hover {
+    background: var(--accent2);
+    color: #fff;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--dim);
+    font-size: 0.8rem;
+    margin-top: 50px;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Метро 2033</h1>
+    <div class="sub">Полный сюжет под спойлером</div>
+    <div class="warn">⚠ наведи или кликни, чтобы раскрыть</div>
+  </header>
+
+  <section>
+    <span class="hint">скрыто</span>
+    <h2>Мир после войны</h2>
+    <p class="spoiler">
+      2033 год. Ядерная война уничтожила поверхность Земли более двадцати лет назад.
+      Человечество выжило в московском метрополитене, превратившемся в разрозненные
+      станции-государства. Воздух наверху отравлен, радиация и мутанты делают
+      поверхность смертельной. Люди живут как в каменном веке — с торговлей, войнами,
+      религиями и страхом перед неизвестным.
+    </p>
+  </section>
+
+  <section>
+    <span class="hint">скрыто</span>
+    <h2>ВДНХ и Хантер</h2>
+    <p class="spoiler">
+      Главный герой — двадцатилетний Артём, живущий на станции ВДНХ. Внезапно к ним
+      приходит Хантер — легендарный рейнджер, ветеран. Он рассказывает о «тёмных» —
+      странных существах, которые уничтожают станции одну за другой. Хантер уходит
+      на разведку и просит Артёма, если что-то случится, добраться до Полиса
+      (кольцевой линии) и найти там людей, способных помочь. Хантер не возвращается.
+      Артём получает от умирающего торговца загадочный предмет и обещание передать его.
+    </p>
+  </section>
+
+  <section>
+    <span class="hint">скрыто</span>
+    <h2>Путь через метро</h2>
+    <p class="spoiler">
+      Артём отправляется в опасный путь. Он проходит через станции, контролируемые
+      бандитами, коммунистами и нацистами («Четвёртый Рейх»). Его захватывают, но
+      помогают бежать. В тоннелях он встречает мутантов, аномалии и других выживших.
+      Вместе с попутчиком Бурбоном он добирается до станции Сухаревская, где
+      знакомится с рейнджером Мельником — суровым и молчаливым командиром, который
+      соглашается помочь Артёму добраться до Полиса.
+    </p>
+  </section>
+
+  <section>
+    <span class="hint">скрыто</span>
+    <h2>Полис и правда о «Тёмных»</h2>
+    <p class="spoiler">
+      В Полисе — сердце метро, где собрались учёные, — Артём передаёт послание.
+      Учёные рассказывают, что «Тёмные» — это не просто мутанты, а новая форма
+      разумной жизни, эволюция человека. Они обладают телепатией и хотят
+      контакта с людьми. Артём получает задачу: уничтожить их гнездо —
+      башню в Останкино, откуда исходит сигнал. За ним отправляется отряд,
+      но почти все гибнут. В живых остаются Артём и Ульман — хитрый наёмник.
+    </p>
+  </section>
+
+  <section>
+    <span class="hint">скрыто</span>
+    <h2>Останкино и финал</h2>
+    <p class="spoiler">
+      Артём пробирается к башне Останкино, сражается с мутантами и добирается до
+      вершины. Там он устанавливает лазерный целеуказатель — и по его сигналу
+      ракеты уничтожают башню. Но в последний момент «Тёмные» входят с ним в
+      контакт, и Артём понимает: они не враги. Они хотели мира, пытались помочь
+      людям и предупреждали об опасности. Артём осознаёт, что только что совершил
+      ошибку, уничтожив тех, кто мог спасти человечество. Финальная сцена —
+      одиночество и трагическая ирония: герой понял правду слишком поздно.
+    </p>
+  </section>
+
+  <footer>
+    «Метро 2033» — роман Дмитрия Глуховского · краткий пересказ
+  </footer>
+</div>
+
+<div class="progress-bar">
+  <span id="counter">0 / 5</span>
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <button id="revealAll">Раскрыть всё</button>
+  <button id="hideAll">Скрыть всё</button>
+</div>
+
+<script>
+  const spoilers = document.querySelectorAll('.spoiler');
+  const sections = document.querySelectorAll('section');
+  const fill = document.getElementById('fill');
+  const counter = document.getElementById('counter');
+  const total = spoilers.length;
+
+  function updateProgress() {
+    const revealed = document.querySelectorAll('.spoiler.revealed').length;
+    const pct = (revealed / total) * 100;
+    fill.style.width = pct + '%';
+    counter.textContent = `${revealed} / ${total}`;
+  }
+
+  // Клик — зафиксировать/снять раскрытие
+  spoilers.forEach(sp => {
+    sp.addEventListener('click', () => {
+      sp.classList.toggle('revealed');
+      sp.closest('section').classList.toggle('revealed', sp.classList.contains('revealed'));
+      updateProgress();
+    });
+  });
+
+  // Кнопка «раскрыть всё»
+  document.getElementById('revealAll').addEventListener('click', () => {
+    spoilers.forEach(sp => {
+      sp.classList.add('revealed');
+      sp.closest('section').classList.add('revealed');
+    });
+    updateProgress();
+  });
+
+  // Кнопка «скрыть всё»
+  document.getElementById('hideAll').addEventListener('click', () => {
+    spoilers.forEach(sp => {
+      sp.classList.remove('revealed');
+      sp.closest('section').classList.remove('revealed');
+    });
+    updateProgress();
+  });
+
+  updateProgress();
+</script>
+</body>
+</html>
